@@ -9,6 +9,7 @@ import platform as platform_module
 import queue
 import threading
 import signal
+import time
 
 import sounddevice as sd
 
@@ -119,8 +120,8 @@ def main() -> None:
     # Keep main thread alive
     print("VISHER running — press Ctrl+C to exit", file=sys.stderr)
     try:
-        while True:
-            signal.pause()
+        while not stop_event.is_set():
+            time.sleep(1)
     except KeyboardInterrupt:
         signal_handler(None, None)
 
